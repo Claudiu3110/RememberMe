@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1b1918">
+    <meta name="description" content="Keep birthdays, warranties, and important dates close at hand.">
+    <title>RememberMe</title>
+    <link rel="icon" type="image/webp" href="rml.webp" sizes="256x256">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="landing-header" id="top">
+      <div class="hero-topline">
+        <a class="hero-brand" href="#top" aria-label="Remember Me home">
+          <img class="logo" src="rml.webp" alt="" aria-hidden="true">
+          <span>RememberMe</span>
+        </a>
+        <div class="header-actions">
+          <a class="theme-button github-button" href="https://github.com/Claudiu3110" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.16c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.07 11.07 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.18c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          </a>
+          <button class="theme-button" id="theme-button" type="button" aria-label="Switch to light mode" title="Switch to light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 0 0-4 11.6c.6.5 1 1.2 1 1.9h6c0-.7.4-1.4 1-1.9a6.5 6.5 0 0 0-4-11.6Z"/></svg></button>
+        </div>
+      </div>
+      <div class="landing-actions">
+        <button class="landing-action import-button" id="import-button" type="button" aria-label="Import calendar">
+          <span class="action-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v5h14v-5"/></svg>
+          </span>
+          <span class="action-copy"><strong>Import from calendar</strong></span>
+        </button>
+        <button class="landing-action export-button" id="export-button" type="button" aria-label="Export calendar" disabled>
+          <span class="action-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 4v12m0 0 4.5-4.5M12 16l-4.5-4.5M5 14v5h14v-5"/></svg>
+          </span>
+          <span class="action-copy"><strong>Back up / add to calendar</strong></span>
+        </button>
+        <input id="import-file" type="file" accept=".ics,text/calendar" tabindex="-1" hidden>
+      </div>
+    </header>
+
+    <section class="guide" aria-label="How Remember Me works">
+      <article class="guide-card">
+        <p class="guide-label">Stay on top of important dates</p>
+        <h2>See what’s coming up</h2>
+        <p class="guide-text">Keep birthdays, anniversaries, renewals, warranties and expiry dates in one place.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17"/></svg>Birthdays and anniversaries repeat yearly</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>Red and amber show what’s close</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 16v4h14v-4"/></svg>Your list stays in this browser</li>
+        </ul>
+      </article>
+      <article class="guide-card">
+        <p class="guide-label">Adding a date</p>
+        <h2>Save the details that matter</h2>
+        <p class="guide-text">Pick a date, set a repeat and choose a calendar reminder.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Enter dates as DD/MM/YYYY</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17"/></svg>Add purchase details to warranties</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>Use a note for extra details</li>
+        </ul>
+        <button class="guide-link" type="button" data-guide="add">Add a date now <span aria-hidden="true">↗</span></button>
+      </article>
+      <article class="guide-card">
+        <p class="guide-label">Finding and editing</p>
+        <h2>Find it when you need it</h2>
+        <p class="guide-text">Use Search dates just below the view controls.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>Search names, notes, stores, or serial numbers</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17"/></svg>Switch between Upcoming, All dates, and Month</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Click a date to edit it</li>
+        </ul>
+        <button class="guide-link" type="button" data-guide="view">See your dates <span aria-hidden="true">↗</span></button>
+      </article>
+      <article class="guide-card">
+        <p class="guide-label">Backup and reminders</p>
+        <h2>Your calendar, your reminders</h2>
+        <p class="guide-text">Export dates and reminder settings to your calendar app.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 16v4h14v-4"/></svg>Choose when and what time to be reminded</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17"/></svg>Your calendar app sends reminders; this site can’t notify while closed</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Import an .ics file to restore your list</li>
+        </ul>
+        <button class="guide-link" type="button" data-guide="backup">Download a backup <span aria-hidden="true">↗</span></button>
+      </article>
+    </section>
+
+    <main class="page-shell">
+      <section class="dates-section" aria-labelledby="dates-heading">
+        <div class="section-heading">
+          <div>
+            <h1 id="dates-heading">Coming up</h1>
+          </div>
+        </div>
+
+        <div class="date-controls">
+          <div class="control-row">
+            <div class="view-switch" role="group" aria-label="Date view">
+              <button type="button" class="view-button active" data-view="upcoming" aria-pressed="true">Upcoming</button>
+              <button type="button" class="view-button" data-view="all" aria-pressed="false">All dates</button>
+              <button type="button" class="view-button" data-view="calendar" aria-pressed="false">Month</button>
+            </div>
+            <label class="sort-control" for="sort-order">
+              <span>Sort by</span>
+              <span class="sort-select-wrap">
+                <select id="sort-order">
+                  <option value="date">Date, soonest first</option>
+                  <option value="name">Name, A–Z</option>
+                </select>
+                <span class="sort-chevron" aria-hidden="true"></span>
+              </span>
+            </label>
+          </div>
+          <div class="filter-group" role="group" aria-label="Filter dates by type">
+            <span class="filter-heading">Type</span>
+            <button type="button" class="filter-link selected" data-filter="all" aria-pressed="true">Any type</button>
+            <button type="button" class="filter-link" data-filter="birthday" aria-pressed="false">Birthdays</button>
+            <button type="button" class="filter-link" data-filter="warranty" aria-pressed="false">Warranties</button>
+            <button type="button" class="filter-link" data-filter="expiry" aria-pressed="false">Expiry dates</button>
+            <button type="button" class="filter-link" data-filter="anniversary" aria-pressed="false">Anniversaries</button>
+            <button type="button" class="filter-link" data-filter="renewal" aria-pressed="false">Renewals</button>
+          </div>
+          <label class="search-control" for="search-dates">
+            <span>Search dates</span>
+            <input id="search-dates" type="search" placeholder="Search names, notes, or warranty details" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="calendar-toolbar" id="calendar-toolbar" hidden>
+          <div class="calendar-month-nav">
+            <button class="month-nav-button" id="previous-month" type="button" aria-label="Previous month">‹</button>
+            <button class="month-today-button" id="current-month" type="button">Today</button>
+            <button class="month-nav-button" id="next-month" type="button" aria-label="Next month">›</button>
+          </div>
+          <h3 class="calendar-month-label" id="calendar-month-label"></h3>
+        </div>
+        <div class="calendar-weekdays" id="calendar-weekdays" aria-hidden="true" hidden>
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+        <div class="calendar-grid" id="calendar-grid" role="grid" hidden></div>
+        <div class="calendar-agenda" id="calendar-agenda" aria-live="polite" hidden></div>
+        <div id="date-list" class="date-list" aria-live="polite"></div>
+        <button class="button button-primary hero-cta" id="hero-add-button" type="button">+ Add a date</button>
+        <p class="privacy-note">Your dates are saved only in this browser. <span id="backup-status"></span></p>
+      </section>
+    </main>
+
+    <dialog id="date-dialog" class="date-dialog" aria-labelledby="dialog-title">
+      <form id="date-form" novalidate>
+        <div class="dialog-heading">
+          <div>
+            <h2 id="dialog-title">What should we remember?</h2>
+          </div>
+          <button class="icon-button close-button" type="button" aria-label="Close dialog">×</button>
+        </div>
+        <label class="field-label" for="date-name">Name</label>
+        <input id="date-name" name="name" type="text" maxlength="80" placeholder="e.g. Mum's birthday" required autocomplete="off">
+        <p class="field-error" id="name-error" aria-live="polite"></p>
+
+        <label class="field-label" id="date-type-label" for="date-type-picker">Kind of date</label>
+        <div class="type-picker select-field" id="type-picker">
+          <button class="type-picker-button" id="date-type-picker" type="button" role="combobox" aria-labelledby="date-type-label" aria-haspopup="listbox" aria-controls="date-type-options" aria-expanded="false">
+            <span class="type-picker-value">Birthday</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+          </button>
+          <div class="type-picker-options" id="date-type-options" role="listbox" aria-labelledby="date-type-label" hidden>
+            <div class="type-picker-option" role="option" aria-selected="true" tabindex="0" data-value="birthday">Birthday</div>
+            <div class="type-picker-option" role="option" aria-selected="false" tabindex="-1" data-value="warranty">Warranty</div>
+            <div class="type-picker-option" role="option" aria-selected="false" tabindex="-1" data-value="expiry">Expiry date</div>
+            <div class="type-picker-option" role="option" aria-selected="false" tabindex="-1" data-value="anniversary">Anniversary</div>
+            <div class="type-picker-option" role="option" aria-selected="false" tabindex="-1" data-value="renewal">Subscription / renewal</div>
+          </div>
+          <input id="date-type" name="type" type="hidden" value="birthday">
+        </div>
+
+        <label class="field-label" for="date-value">Date</label>
+        <div class="date-entry">
+          <input id="date-value" name="date" type="text" inputmode="numeric" maxlength="10" placeholder="e.g. 03/01/2027" autocomplete="off" aria-describedby="date-hint" required>
+          <span class="date-picker-visual" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17"/></svg>
+          </span>
+          <input id="date-picker-input" class="date-picker-input" type="date" aria-label="Choose a date from the calendar">
+        </div>
+        <p class="field-hint" id="date-hint">Birthdays repeat every year in your calendar export.</p>
+
+        <label class="field-label" for="repeat-value">Repeat</label>
+        <select id="repeat-value" name="repeat">
+          <option value="none">Does not repeat</option>
+          <option value="monthly">Every month</option>
+          <option value="yearly">Every year</option>
+        </select>
+
+        <label class="field-label" for="reminder-value">Remind me</label>
+        <select id="reminder-value" name="reminder">
+          <option value="on-day">On the day</option>
+          <option value="1-day">1 day before</option>
+          <option value="7-days">7 days before</option>
+          <option value="30-days">30 days before</option>
+        </select>
+        <label class="field-label" for="reminder-time">Reminder time</label>
+        <input id="reminder-time" name="reminderTime" type="time" value="05:00" required>
+        <p class="field-hint">Included in calendar export at the selected local time. This site can’t notify while closed.</p>
+
+        <div id="warranty-fields" hidden>
+          <label class="field-label" for="purchase-date">Purchase date <span class="optional">(optional)</span></label>
+          <input id="purchase-date" name="purchaseDate" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" autocomplete="off">
+          <p class="field-error" id="purchase-date-error" aria-live="polite"></p>
+          <label class="field-label" for="purchase-store">Store <span class="optional">(optional)</span></label>
+          <input id="purchase-store" name="purchaseStore" type="text" maxlength="100" autocomplete="organization">
+          <label class="field-label" for="serial-number">Serial number <span class="optional">(optional)</span></label>
+          <input id="serial-number" name="serialNumber" type="text" maxlength="100" autocomplete="off">
+        </div>
+
+        <label class="field-label" for="date-note">A note <span class="optional">(optional)</span></label>
+        <textarea id="date-note" name="note" rows="2" maxlength="240" placeholder="A detail you'll be glad to remember"></textarea>
+
+        <div class="dialog-actions">
+          <button class="button button-outline cancel-button" type="button">Cancel</button>
+          <button class="button button-primary save-button" type="submit">Save date</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
