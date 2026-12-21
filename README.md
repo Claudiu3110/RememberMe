@@ -2,11 +2,11 @@
   <img src="rml.webp" width="64" alt="Remember Me logo">
 </p>
 
-<h1 align="center">Remember Me</h1>
+<h1 align="center">RememberMe</h1>
 
 <p align="center">A simple place for the dates you don't want to forget.</p>
 
-<p align="center">Remember Me keeps birthdays, warranties, expiry dates, anniversaries, and renewals in one place. No account required; works on phones and desktops.</p>
+<p align="center">RememberMe keeps birthdays, warranties, expiry dates, anniversaries, and renewals in one place. No account required; works on phones and desktops.</p>
 
 <p align="center">
   <img src="screenshots/home.png" alt="Remember Me home screen" width="100%">
