@@ -345,6 +345,7 @@ function render() {
   const query = searchInput.value.trim().toLowerCase();
   const isCalendarView = activeView === "calendar";
   exportButton.disabled = dates.length === 0;
+  document.querySelector("#clear-all-button").disabled = dates.length === 0;
   const few = dates.length < 2;
   if (few) activeFilter = "all";
   document.querySelector(".filter-group").hidden = few;
@@ -666,6 +667,19 @@ function deleteDate(item) {
   render();
 }
 
+function clearAllDates() {
+  if (dates.length === 0) return;
+  if (!window.confirm("Clear all saved dates? This cannot be undone.")) return;
+  const previous = dates;
+  dates = [];
+  if (!persistDates()) {
+    dates = previous;
+    return;
+  }
+  render();
+  showToast("All dates cleared.");
+}
+
 function showToast(message) {
   toast.textContent = message;
   toast.classList.add("visible");
@@ -830,6 +844,7 @@ themeButton.addEventListener("click", () => {
 });
 showBackupStatus();
 document.querySelector("#hero-add-button").addEventListener("click", () => openDialog());
+document.querySelector("#clear-all-button").addEventListener("click", clearAllDates);
 document.querySelector(".close-button").addEventListener("click", () => dialog.close());
 document.querySelector(".cancel-button").addEventListener("click", () => dialog.close());
 document.querySelector("#export-button").addEventListener("click", exportCalendar);
